@@ -64,24 +64,24 @@ def _attendance_subject_id(item):
 
 
 async def _bulk_attendance(token, code):
-    """Butun semestr davomati — BITTA so'rov."""
-    try:
-        return await get_all(BASE_URL, ATTENDANCE, token, {"semester": str(code)})
-    except ApiError:
-        return []  # TokenExpired bu yerda ushlanmaydi, yuqoriga ketadi
+    return await get_all(
+        BASE_URL,
+        ATTENDANCE,
+        token,
+        {"semester": str(code)},
+    )
 
 
 async def _subject_attendance(token, code, subject_id):
-    try:
-        return await get_all(
-            BASE_URL,
-            ATTENDANCE,
-            token,
-            {"subject": str(subject_id), "semester": str(code)},
-        )
-    except ApiError:
-        return []
-
+    return await get_all(
+        BASE_URL,
+        ATTENDANCE,
+        token,
+        {
+            "subject": str(subject_id),
+            "semester": str(code),
+        },
+    )
 
 async def _per_subject_attendance(token, code, subjects):
     """Zaxira yo'l: har bir fan uchun PARALLEL so'rov."""
@@ -145,9 +145,19 @@ async def load_selected_semester(token, semester_id):
 
 async def load_overall(token):
     semesters = await get_semesters(token)
+
     all_rows = await asyncio.gather(
         *(load_semester_rows(token, s) for s in semesters)
     )
+
+    return [
+        {
+            "name": semester["name"],
+            "absent": sum(r["absent"] for r in rows),
+            "subject_count": len(rows),
+        }
+        for semester, rows in zip(semesters, all_rows)
+    ]
 async def load_daily(token, start, end):
     """[start, end] oralig'ida qoldirilgan darslar."""
     semesters = await get_semesters(token)

@@ -14,7 +14,7 @@ from .keyboards import main_keyboard
 async def main():
     init_db()
 
-    bot = Bot(token=need("STUDENT_BOT_TOKEN"))
+    bot = Bot(token=("8815503218:AAFtAC0fop4-sPZt6n9VFKmGLG6iEGzqyvg"))
     dp = Dispatcher(storage=MemoryStorage())
 
     dp.include_router(
