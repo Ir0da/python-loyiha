@@ -13,13 +13,84 @@ from core.hemis import close_session
 from . import ROLE, handlers_daily, handlers_overall, handlers_semester
 from .keyboards import main_keyboard
 
+HTML_PAGE = """<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEMIS Student Bot — Status</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #f8fafc;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 20px;
+            padding: 40px 32px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #22c55e;
+        }
+        h1 { font-size: 24px; margin-bottom: 10px; }
+        p { color: #94a3b8; font-size: 15px; line-height: 1.6; margin-bottom: 28px; }
+        .btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn:hover { background: #2563eb; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="badge"><span class="dot"></span> Server 24/7 Onlayn</div>
+        <h1>🎓 HEMIS Student Bot</h1>
+        <p>Talabalar uchun davomat, baholar va semestr natijalarini tezkor ko‘rish Telegram boti faol ishlamoqda.</p>
+        <a class="btn" href="https://t.me/BOT_USERNAMENI_YOZING" target="_blank">Telegramda ochish ↗</a>
+    </div>
+</body>
+</html>"""
+
 
 class PingHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
-        self.send_header("Content-type", "text/plain; charset=utf-8")
+        self.send_header("Content-type", "text/html; charset=utf-8")
         self.end_headers()
-        self.wfile.write("Bot ishlayapti!".encode("utf-8"))
+        self.wfile.write(HTML_PAGE.encode("utf-8"))
 
     def log_message(self, format, *args):
         pass
