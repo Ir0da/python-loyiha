@@ -79,7 +79,7 @@ HTML_PAGE = """<!DOCTYPE html>
         <div class="badge"><span class="dot"></span> Server 24/7 Onlayn</div>
         <h1>🎓 HEMIS Student Bot</h1>
         <p>Talabalar uchun davomat, baholar va semestr natijalarini tezkor ko‘rish Telegram boti faol ishlamoqda.</p>
-        <a class="btn" href="https://t.me/BOT_USERNAMENI_YOZING" target="_blank">Telegramda ochish ↗</a>
+        <a class="btn" href="https://t.me/@HemisTalab_bot" target="_blank">Telegramda ochish ↗</a>
     </div>
 </body>
 </html>"""
